@@ -1,10 +1,10 @@
-=== GSTSnap — India GST Invoice & GSTR-1 Exporter for WooCommerce ===
+=== GSTSnap India GST ===
 Contributors: swarajt2
 Tags: woocommerce, india gst, gst invoice, gstr1, hsn code
 Requires at least: 6.0
-Tested up to: 6.7
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -40,6 +40,9 @@ Yes, GSTSnap declares full `custom_order_tables` compatibility and uses official
 It compares your store's Registered State/UT against the customer's shipping (or billing) state. Same state = Intra-State (50% CGST + 50% SGST); different state = Inter-State (100% IGST).
 
 == Changelog ==
+
+= 1.0.1 =
+* Tested up to WordPress 7.2, aligned plugin slug and text domain (`gstsnap-india-gst`), and switched CSV export to pure-PHP streaming for WordPress Plugin Check compliance.
 
 = 1.0.0 =
 * Initial release with Mod-36 checkout GSTIN validation, HSN/SAC codes, automatic CGST/SGST vs IGST breakdown, printable Tax Invoices, and Pro GSTR-1 CSV exporter.
