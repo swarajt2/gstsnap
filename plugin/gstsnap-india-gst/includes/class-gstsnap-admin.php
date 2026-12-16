@@ -103,33 +103,28 @@ class GSTSnap_Admin {
 		header( 'Content-Type: text/csv; charset=utf-8' );
 		header( 'Content-Disposition: attachment; filename="' . $filename . '"' );
 
-		$out = fopen( 'php://output', 'w' );
-		// UTF-8 BOM for clean Excel opening.
-		fwrite( $out, "\xEF\xBB\xBF" );
+		$csv_rows = array();
 
 		if ( 'b2b' === $kind ) {
-			fputcsv( $out, array( 'GSTIN/UIN of Recipient', 'Receiver Name', 'Invoice Number', 'Invoice Date', 'Invoice Value', 'Place Of Supply', 'Supply Type', 'Taxable Value', 'CGST', 'SGST', 'IGST' ) );
+			$csv_rows[] = array( 'GSTIN/UIN of Recipient', 'Receiver Name', 'Invoice Number', 'Invoice Date', 'Invoice Value', 'Place Of Supply', 'Supply Type', 'Taxable Value', 'CGST', 'SGST', 'IGST' );
 			foreach ( $orders as $order ) {
 				$gst = GSTSnap_GST::analyze_order( $order );
 				if ( '' === $gst['buyer_gstin'] ) {
 					continue;
 				}
-				$dt = $order->get_date_created() ? $order->get_date_created()->date( 'd-M-Y' ) : '';
-				fputcsv(
-					$out,
-					array(
-						$gst['buyer_gstin'],
-						trim( $order->get_formatted_billing_full_name() ),
-						$gst['invoice_no'],
-						$dt,
-						number_format( $gst['grand_total'], 2, '.', '' ),
-						$gst['customer_state']['code'] . '-' . $gst['customer_state']['name'],
-						$gst['supply_type'],
-						number_format( $gst['taxable_total'], 2, '.', '' ),
-						number_format( $gst['cgst_total'], 2, '.', '' ),
-						number_format( $gst['sgst_total'], 2, '.', '' ),
-						number_format( $gst['igst_total'], 2, '.', '' ),
-					)
+				$dt         = $order->get_date_created() ? $order->get_date_created()->date( 'd-M-Y' ) : '';
+				$csv_rows[] = array(
+					$gst['buyer_gstin'],
+					trim( $order->get_formatted_billing_full_name() ),
+					$gst['invoice_no'],
+					$dt,
+					number_format( $gst['grand_total'], 2, '.', '' ),
+					$gst['customer_state']['code'] . '-' . $gst['customer_state']['name'],
+					$gst['supply_type'],
+					number_format( $gst['taxable_total'], 2, '.', '' ),
+					number_format( $gst['cgst_total'], 2, '.', '' ),
+					number_format( $gst['sgst_total'], 2, '.', '' ),
+					number_format( $gst['igst_total'], 2, '.', '' ),
 				);
 			}
 		} elseif ( 'hsn' === $kind ) {
@@ -149,9 +144,9 @@ class GSTSnap_Admin {
 					$buckets[ $k ]['total']   += $it['total'];
 				}
 			}
-			fputcsv( $out, array( 'HSN/SAC', 'GST Rate %', 'Total Quantity', 'Taxable Value', 'CGST', 'SGST', 'IGST', 'Total Value' ) );
+			$csv_rows[] = array( 'HSN/SAC', 'GST Rate %', 'Total Quantity', 'Taxable Value', 'CGST', 'SGST', 'IGST', 'Total Value' );
 			foreach ( $buckets as $b ) {
-				fputcsv( $out, array( $b['hsn'], $b['rate'], $b['qty'], number_format( $b['taxable'], 2, '.', '' ), number_format( $b['cgst'], 2, '.', '' ), number_format( $b['sgst'], 2, '.', '' ), number_format( $b['igst'], 2, '.', '' ), number_format( $b['total'], 2, '.', '' ) ) );
+				$csv_rows[] = array( $b['hsn'], $b['rate'], $b['qty'], number_format( $b['taxable'], 2, '.', '' ), number_format( $b['cgst'], 2, '.', '' ), number_format( $b['sgst'], 2, '.', '' ), number_format( $b['igst'], 2, '.', '' ), number_format( $b['total'], 2, '.', '' ) );
 			}
 		} else {
 			// B2CS State-wise summary (orders without buyer GSTIN).
@@ -170,13 +165,23 @@ class GSTSnap_Admin {
 				$states[ $pos ]['sgst']    += $gst['sgst_total'];
 				$states[ $pos ]['igst']    += $gst['igst_total'];
 			}
-			fputcsv( $out, array( 'Place Of Supply', 'Supply Type', 'Taxable Value', 'CGST', 'SGST', 'IGST' ) );
+			$csv_rows[] = array( 'Place Of Supply', 'Supply Type', 'Taxable Value', 'CGST', 'SGST', 'IGST' );
 			foreach ( $states as $s ) {
-				fputcsv( $out, array( $s['pos'], $s['type'], number_format( $s['taxable'], 2, '.', '' ), number_format( $s['cgst'], 2, '.', '' ), number_format( $s['sgst'], 2, '.', '' ), number_format( $s['igst'], 2, '.', '' ) ) );
+				$csv_rows[] = array( $s['pos'], $s['type'], number_format( $s['taxable'], 2, '.', '' ), number_format( $s['cgst'], 2, '.', '' ), number_format( $s['sgst'], 2, '.', '' ), number_format( $s['igst'], 2, '.', '' ) );
 			}
 		}
 
-		fclose( $out );
+		// UTF-8 BOM for clean Excel opening.
+		echo "\xEF\xBB\xBF";
+		foreach ( $csv_rows as $csv_row ) {
+			$escaped = array();
+			foreach ( $csv_row as $cell ) {
+				$str       = str_replace( '"', '""', (string) $cell );
+				$escaped[] = '"' . $str . '"';
+			}
+			// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+			echo implode( ',', $escaped ) . "\r\n";
+		}
 		exit;
 	}
 
