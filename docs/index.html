@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GSTSnap — India GST Tax Invoices &amp; GSTR-1 CSV Exporter for WooCommerce</title>
+  <meta name="description" content="Lightweight, WooCommerce HPOS-compatible India GST plugin: automatic CGST/SGST vs IGST splits, Mod-36 checkout GSTIN validation, HSN/SAC codes, printable GST Tax Invoices, and 1-click monthly GSTR-1 CSV exports." />
+  <link rel="canonical" href="https://swarajt2.github.io/gstsnap/" />
+  <style>
+    :root { --bg:#0a0e17; --surface:#121927; --surface2:#192338; --border:#25334f; --text:#eef3fb; --muted:#97a5bf; --accent:#10b981; --amber:#f59e0b; --grad:linear-gradient(135deg,#059669,#0d9488); }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; line-height:1.6; }
+    .container { max-width:980px; margin:0 auto; padding:24px 20px; }
+    nav { display:flex; justify-content:space-between; align-items:center; padding:8px 0 32px; flex-wrap:wrap; gap:12px; }
+    .logo { font-weight:800; font-size:20px; display:flex; align-items:center; gap:10px; color:#fff; text-decoration:none; }
+    .logo-mark { background:var(--grad); padding:4px 9px; border-radius:9px; font-size:14px; font-family:ui-monospace,monospace; }
+    nav a { color:var(--muted); text-decoration:none; margin-left:16px; font-size:14px; font-weight:500; }
+    nav a:hover { color:#fff; }
+    .hero { text-align:center; padding:16px 0 40px; }
+    .pill { display:inline-block; background:rgba(16,185,129,.14); border:1px solid rgba(16,185,129,.35); color:#34d399; padding:5px 14px; border-radius:999px; font-size:13px; font-weight:600; margin-bottom:16px; }
+    h1 { font-size:clamp(30px,5vw,46px); line-height:1.12; margin:0 0 16px; letter-spacing:-0.025em; }
+    .sub { max-width:660px; margin:0 auto 28px; color:var(--muted); font-size:17px; }
+    .cta-row { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:12px 22px; border-radius:10px; font-weight:700; text-decoration:none; font-size:15px; border:1px solid var(--border); color:#fff; background:var(--surface); cursor:pointer; }
+    .btn.primary { background:var(--grad); border-color:rgba(255,255,255,.18); box-shadow:0 8px 26px rgba(5,150,105,.32); }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:16px; margin:36px 0; }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:20px; }
+    .card h3 { margin:0 0 8px; font-size:17px; }
+    .card p { margin:0; color:var(--muted); font-size:14px; }
+    .calc-box { background:var(--surface); border:1px solid var(--border); border-radius:18px; padding:24px; margin:44px 0; }
+    .calc-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; margin-top:16px; }
+    .field { margin-bottom:10px; }
+    .field label { display:block; font-size:12px; color:#34d399; font-weight:700; margin-bottom:4px; }
+    .field input, .field select { width:100%; padding:9px 12px; border-radius:8px; border:1px solid var(--border); background:#080c14; color:#fff; font-size:14px; }
+    .res-box { background:#080c14; border:1px solid var(--border); border-radius:12px; padding:16px; font-family:ui-monospace,monospace; font-size:13px; white-space:pre-wrap; color:#d1fae5; }
+    .pricing { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:18px; margin:24px 0 48px; }
+    .price-card { background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:26px; display:flex; flex-direction:column; gap:14px; }
+    .price-card.featured { border-color:#34d399; box-shadow:0 0 0 1px rgba(52,211,153,.35); }
+    .price { font-size:36px; font-weight:800; }
+    .price span { font-size:14px; font-weight:500; color:var(--muted); }
+    ul.feats { list-style:none; padding:0; margin:0; display:grid; gap:9px; font-size:14px; color:var(--muted); }
+    ul.feats li::before { content:"✓ "; color:#34d399; font-weight:700; }
+    footer { border-top:1px solid var(--border); padding:24px 0; color:var(--muted); font-size:13px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; }
+    footer a { color:var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav>
+      <a class="logo" href="index.html"><span class="logo-mark">GST</span>GSTSnap</a>
+      <div>
+        <a href="#calculator">Free GST Split Tool</a>
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+        <a href="https://github.com/swarajt2/gstsnap">GitHub</a>
+      </div>
+    </nav>
+
+    <section class="hero">
+      <div class="pill">WooCommerce 7–9 · HPOS Compatible · Zero Bloat · Built for Indian Stores</div>
+      <h1>India GST Invoices &amp; Monthly GSTR-1 CSVs for WooCommerce — Done Right</h1>
+      <p class="sub">Automatically split intra-state <strong>CGST + SGST</strong> vs inter-state <strong>IGST</strong>, validate buyer GSTINs at checkout with official Mod-36 checksums, print clean HSN-ready Tax Invoices, and export CA-ready GSTR-1 CSVs in one click.</p>
+      <div class="cta-row">
+        <a class="btn primary" href="https://github.com/swarajt2/gstsnap/releases/latest">Download Free Plugin (.zip)</a>
+        <a class="btn" href="#pricing">GSTSnap Pro — $39 One-Time</a>
+      </div>
+    </section>
+
+    <section id="features" class="grid">
+      <div class="card">
+        <h3>Auto CGST+SGST vs IGST Split</h3>
+        <p>Compares your store's registered state against the buyer's Place of Supply across all 38 Indian States &amp; UTs automatically.</p>
+      </div>
+      <div class="card">
+        <h3>Mod-36 Checkout GSTIN Validation</h3>
+        <p>Optional B2B Buyer GSTIN field on WooCommerce checkout rejects mistyped GSTINs instantly using official checksum math.</p>
+      </div>
+      <div class="card">
+        <h3>Printable Indian GST Tax Invoice</h3>
+        <p>Original-for-Recipient layout with Store &amp; Buyer GSTIN, HSN/SAC column, tax split, and Indian Rupees in words (Crore / Lakh / Thousand).</p>
+      </div>
+      <div class="card">
+        <h3>1-Click GSTR-1 CSVs (Pro)</h3>
+        <p>Export monthly <strong>B2B</strong>, <strong>B2CS State-Wise</strong>, and <strong>HSN Summary</strong> UTF-8 Excel CSVs ready for your CA or GST portal.</p>
+      </div>
+    </section>
+
+    <section id="calculator" class="calc-box">
+      <h2 style="margin:0 0 6px;">Free Instant India CGST / SGST / IGST Calculator</h2>
+      <p style="margin:0;color:var(--muted);font-size:14px;">Test the exact intra-state vs inter-state GST logic built into GSTSnap (100% browser-side).</p>
+      <div class="calc-grid">
+        <div>
+          <div class="field"><label>Amount (INR)</label><input id="amt" type="number" value="1000" min="0" /></div>
+          <div class="field"><label>GST Slab (%)</label><select id="rate"><option value="5">5%</option><option value="12">12%</option><option value="18" selected>18%</option><option value="28">28%</option></select></div>
+          <div class="field"><label>Supply Type</label><select id="stype"><option value="intra">Intra-State (Same State -> CGST + SGST)</option><option value="inter">Inter-State (Different State -> IGST)</option></select></div>
+          <label style="font-size:13px;"><input id="incl" type="checkbox" /> Amount already includes GST (reverse calc)</label>
+        </div>
+        <div class="res-box" id="calc-out"></div>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <h2 style="text-align:center;margin-bottom:8px;">Pay Once — No $99/Year Plugin Subscriptions</h2>
+      <p style="text-align:center;color:var(--muted);margin-top:0;">Start free forever. Upgrade once for monthly GSTR-1 exports &amp; custom FY invoice prefixes. Purchasing Power Parity enabled for India (cards &amp; UPI accepted).</p>
+      <div class="pricing">
+        <div class="price-card">
+          <div style="font-weight:700;color:var(--muted);">FREE PLUGIN</div>
+          <div class="price">$0 <span>forever</span></div>
+          <ul class="feats">
+            <li>Store GST Profile &amp; all 38 Indian States/UTs</li>
+            <li>Checkout Buyer GSTIN with Mod-36 checksum</li>
+            <li>Per-product HSN / SAC codes</li>
+            <li>Automatic CGST+SGST vs IGST on orders &amp; emails</li>
+            <li>1-click printable GST Tax Invoices (PDF print)</li>
+          </ul>
+          <a class="btn" href="https://github.com/swarajt2/gstsnap/releases/latest" style="margin-top:auto;">Download Free ZIP</a>
+        </div>
+
+        <div class="price-card featured">
+          <div style="font-weight:700;color:#34d399;">GSTSNAP PRO (ONE-TIME)</div>
+          <div class="price">$39 <span>one-time (PPP local pricing)</span></div>
+          <ul class="feats">
+            <li>Everything in Free</li>
+            <li>Monthly GSTR-1 B2B Invoices CSV export</li>
+            <li>Monthly GSTR-1 B2CS State-Wise Summary CSV</li>
+            <li>Monthly GSTR-1 HSN/SAC Summary CSV</li>
+            <li>Custom Financial Year invoice prefixes (e.g. FY26-27/)</li>
+            <li>Up to 3 WooCommerce stores · All v1.x updates</li>
+          </ul>
+          <a class="btn primary" href="https://checkout.dodopayments.com/buy/pdt_0NuBFQHFARZp54r8sbsge?quantity=1" style="margin-top:auto;">Buy GSTSnap Pro — $39</a>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div>&copy; 2026 GSTSnap · SwarajT2 Labs</div>
+      <div><a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms</a> · <a href="https://swarajt2.github.io/">All Products</a></div>
+    </footer>
+  </div>
+
+  <script>
+    function calc() {
+      const a = Number(document.getElementById('amt').value) || 0;
+      const r = Number(document.getElementById('rate').value) || 0;
+      const intra = document.getElementById('stype').value === 'intra';
+      const incl = document.getElementById('incl').checked;
+      const r2 = n => Math.round((n + Number.EPSILON) * 100) / 100;
+      const taxable = incl ? r2(a / (1 + r / 100)) : r2(a);
+      const tax = incl ? r2(a - taxable) : r2(a * r / 100);
+      const total = r2(taxable + tax);
+      const cgst = intra ? r2(tax / 2) : 0;
+      const sgst = intra ? r2(tax - cgst) : 0;
+      const igst = intra ? 0 : tax;
+      document.getElementById('calc-out').textContent =
+        `Supply Type    : ${intra ? 'Intra-State (CGST + SGST)' : 'Inter-State (IGST)'}\n` +
+        `Taxable Value  : ₹${taxable.toFixed(2)}\n` +
+        (intra
+          ? `CGST (${(r/2)}%)      : ₹${cgst.toFixed(2)}\nSGST (${(r/2)}%)      : ₹${sgst.toFixed(2)}\n`
+          : `IGST (${r}%)     : ₹${igst.toFixed(2)}\n`) +
+        `Total GST      : ₹${tax.toFixed(2)}\n` +
+        `------------------------------\n` +
+        `Invoice Total  : ₹${total.toFixed(2)}`;
+    }
+    ['amt','rate','stype','incl'].forEach(id => document.getElementById(id).addEventListener('input', calc));
+    calc();
+  </script>
+</body>
+</html>
