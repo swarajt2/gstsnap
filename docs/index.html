@@ -6,105 +6,226 @@
   <title>GSTSnap — India GST Tax Invoices &amp; GSTR-1 CSV Exporter for WooCommerce</title>
   <meta name="description" content="Lightweight, WooCommerce HPOS-compatible India GST plugin: automatic CGST/SGST vs IGST splits, Mod-36 checkout GSTIN validation, HSN/SAC codes, printable GST Tax Invoices, and 1-click monthly GSTR-1 CSV exports." />
   <link rel="canonical" href="https://swarajt2.github.io/gstsnap/" />
+  <meta name="theme-color" content="#fafaf9" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
-    :root { --bg:#0a0e17; --surface:#121927; --surface2:#192338; --border:#25334f; --text:#eef3fb; --muted:#97a5bf; --accent:#10b981; --amber:#f59e0b; --grad:linear-gradient(135deg,#059669,#0d9488); }
+    :root { --bg:#fafaf9; --card:#fff; --ink:#0f172a; --muted:#475569; --soft:#64748b; --line:#e7e5e4; --line2:#e2e8f0; --blue:#1d4ed8; --blue-d:#1e40af; --green:#059669; --green-bg:#ecfdf5; --green-line:#a7f3d0; --blue-bg:#eff6ff; --shadow:0 1px 2px rgba(15,23,42,.04),0 8px 30px rgba(15,23,42,.06); }
     * { box-sizing:border-box; }
-    body { margin:0; background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; line-height:1.6; }
-    .container { max-width:980px; margin:0 auto; padding:24px 20px; }
-    nav { display:flex; justify-content:space-between; align-items:center; padding:8px 0 32px; flex-wrap:wrap; gap:12px; }
-    .logo { font-weight:800; font-size:20px; display:flex; align-items:center; gap:10px; color:#fff; text-decoration:none; }
-    .logo-mark { background:var(--grad); padding:4px 9px; border-radius:9px; font-size:14px; font-family:ui-monospace,monospace; }
-    nav a { color:var(--muted); text-decoration:none; margin-left:16px; font-size:14px; font-weight:500; }
-    nav a:hover { color:#fff; }
-    .hero { text-align:center; padding:16px 0 40px; }
-    .pill { display:inline-block; background:rgba(16,185,129,.14); border:1px solid rgba(16,185,129,.35); color:#34d399; padding:5px 14px; border-radius:999px; font-size:13px; font-weight:600; margin-bottom:16px; }
-    h1 { font-size:clamp(30px,5vw,46px); line-height:1.12; margin:0 0 16px; letter-spacing:-0.025em; }
-    .sub { max-width:660px; margin:0 auto 28px; color:var(--muted); font-size:17px; }
-    .cta-row { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
-    .btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:12px 22px; border-radius:10px; font-weight:700; text-decoration:none; font-size:15px; border:1px solid var(--border); color:#fff; background:var(--surface); cursor:pointer; }
-    .btn.primary { background:var(--grad); border-color:rgba(255,255,255,.18); box-shadow:0 8px 26px rgba(5,150,105,.32); }
-    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:16px; margin:36px 0; }
-    .card { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:20px; }
-    .card h3 { margin:0 0 8px; font-size:17px; }
-    .card p { margin:0; color:var(--muted); font-size:14px; }
-    .calc-box { background:var(--surface); border:1px solid var(--border); border-radius:18px; padding:24px; margin:44px 0; }
-    .calc-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; margin-top:16px; }
-    .field { margin-bottom:10px; }
-    .field label { display:block; font-size:12px; color:#34d399; font-weight:700; margin-bottom:4px; }
-    .field input, .field select { width:100%; padding:9px 12px; border-radius:8px; border:1px solid var(--border); background:#080c14; color:#fff; font-size:14px; }
-    .res-box { background:#080c14; border:1px solid var(--border); border-radius:12px; padding:16px; font-family:ui-monospace,monospace; font-size:13px; white-space:pre-wrap; color:#d1fae5; }
-    .pricing { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:18px; margin:24px 0 48px; }
-    .price-card { background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:26px; display:flex; flex-direction:column; gap:14px; }
-    .price-card.featured { border-color:#34d399; box-shadow:0 0 0 1px rgba(52,211,153,.35); }
-    .price { font-size:36px; font-weight:800; }
-    .price span { font-size:14px; font-weight:500; color:var(--muted); }
-    ul.feats { list-style:none; padding:0; margin:0; display:grid; gap:9px; font-size:14px; color:var(--muted); }
-    ul.feats li::before { content:"✓ "; color:#34d399; font-weight:700; }
-    footer { border-top:1px solid var(--border); padding:24px 0; color:var(--muted); font-size:13px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; }
-    footer a { color:var(--muted); }
+    html { scroll-behavior:smooth; }
+    body { margin:0; color:var(--ink); line-height:1.6; -webkit-font-smoothing:antialiased;
+      font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+      background:var(--bg) radial-gradient(900px 480px at 85% -80px,rgba(29,78,216,.09),transparent 70%),radial-gradient(700px 420px at 5% 0,rgba(5,150,105,.08),transparent 70%) no-repeat; }
+    a { color:var(--blue); }
+    :focus-visible { outline:2px solid var(--blue); outline-offset:2px; border-radius:6px; }
+    .container { max-width:1120px; margin:0 auto; padding:0 20px; }
+    nav { display:flex; justify-content:space-between; align-items:center; padding:18px 0; flex-wrap:wrap; gap:12px; }
+    .logo { font-weight:700; font-size:18px; display:flex; align-items:center; gap:10px; color:var(--ink); text-decoration:none; letter-spacing:-.01em; }
+    .logo-mark { background:var(--blue); color:#fff; padding:4px 8px; border-radius:8px; font-size:12px; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; letter-spacing:.02em; }
+    .nav-links { display:flex; align-items:center; gap:4px; flex-wrap:wrap; }
+    nav .nav-links a { color:var(--muted); text-decoration:none; padding:6px 12px; border-radius:8px; font-size:14px; font-weight:500; transition:.15s; }
+    nav .nav-links a:hover { color:var(--ink); background:rgba(15,23,42,.05); }
+    .hero { display:grid; grid-template-columns:1.05fr .95fr; gap:48px; align-items:center; padding:48px 0 64px; }
+    .pill { display:inline-flex; align-items:center; gap:8px; background:var(--green-bg); border:1px solid var(--green-line); color:#047857; padding:5px 12px; border-radius:999px; font-size:12.5px; font-weight:600; margin-bottom:20px; }
+    .pill::before { content:""; width:6px; height:6px; border-radius:50%; background:var(--green); }
+    h1 { font-size:clamp(32px,4.6vw,52px); line-height:1.08; margin:0 0 18px; letter-spacing:-.035em; font-weight:700; }
+    h1 em { font-style:normal; color:var(--blue); }
+    h2 { font-size:clamp(26px,3.2vw,34px); letter-spacing:-.025em; line-height:1.15; margin:0 0 10px; }
+    .sub { max-width:560px; margin:0 0 28px; color:var(--muted); font-size:17px; }
+    .cta-row { display:flex; gap:12px; flex-wrap:wrap; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:11px 20px; border-radius:10px; font-weight:600; text-decoration:none; font-size:15px; border:1px solid var(--line2); color:var(--ink); background:#fff; cursor:pointer; transition:.15s; box-shadow:0 1px 2px rgba(15,23,42,.05); }
+    .btn:hover { border-color:#cbd5e1; transform:translateY(-1px); }
+    .btn.primary { background:var(--blue); border-color:var(--blue-d); color:#fff; box-shadow:0 6px 18px rgba(29,78,216,.28); }
+    .btn.primary:hover { background:var(--blue-d); }
+    .trust { display:flex; gap:18px; flex-wrap:wrap; margin-top:24px; color:var(--soft); font-size:13px; }
+    .trust span::before { content:"✓ "; color:var(--green); font-weight:700; }
+    /* invoice preview */
+    .inv { background:#fff; border:1px solid var(--line2); border-radius:14px; box-shadow:var(--shadow),0 30px 60px -30px rgba(29,78,216,.25); overflow:hidden; font-size:12px; color:var(--ink); transform:rotate(.6deg); }
+    .inv-bar { display:flex; align-items:center; gap:6px; padding:9px 12px; background:#f8fafc; border-bottom:1px solid var(--line2); }
+    .inv-bar i { width:9px; height:9px; border-radius:50%; background:#cbd5e1; }
+    .inv-bar b { margin-left:8px; font-weight:500; color:var(--soft); font-size:11px; font-family:ui-monospace,monospace; }
+    .inv-body { padding:18px 20px 20px; }
+    .inv-top { display:flex; justify-content:space-between; gap:12px; align-items:flex-start; border-bottom:1px solid var(--line2); padding-bottom:12px; }
+    .inv-top h4 { margin:0; font-size:15px; letter-spacing:-.01em; }
+    .inv-top small { color:var(--soft); display:block; font-size:11px; }
+    .tag { display:inline-block; background:var(--green-bg); color:#047857; border:1px solid var(--green-line); border-radius:999px; padding:2px 9px; font-size:10.5px; font-weight:700; white-space:nowrap; }
+    .inv-meta { display:grid; grid-template-columns:1fr 1fr; gap:12px; padding:12px 0; }
+    .inv-meta div span { display:block; font-size:10px; text-transform:uppercase; letter-spacing:.06em; color:var(--soft); font-weight:600; }
+    .mono { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .inv table { width:100%; border-collapse:collapse; font-size:11.5px; }
+    .inv th { text-align:left; background:#f8fafc; color:var(--soft); font-size:10px; text-transform:uppercase; letter-spacing:.05em; padding:6px 8px; border-top:1px solid var(--line2); border-bottom:1px solid var(--line2); }
+    .inv td { padding:8px; border-bottom:1px solid #f1f5f9; }
+    .inv .r { text-align:right; }
+    .inv-tot { margin:10px 0 0 auto; width:62%; min-width:200px; }
+    .inv-tot div { display:flex; justify-content:space-between; padding:3px 0; color:var(--muted); }
+    .inv-tot .grand { border-top:1px solid var(--ink); margin-top:4px; padding-top:6px; color:var(--ink); font-weight:700; font-size:13px; }
+    .words { margin-top:12px; padding:9px 10px; background:var(--blue-bg); border:1px solid #dbeafe; border-radius:8px; color:#1e3a8a; font-size:11px; }
+    .inv-note { margin-top:10px; font-size:10.5px; color:var(--soft); }
+    section { scroll-margin-top:20px; }
+    .sec-head { max-width:640px; margin:0 0 32px; }
+    .sec-head p { color:var(--muted); margin:0; }
+    .eyebrow { color:var(--blue); font-size:12.5px; font-weight:700; text-transform:uppercase; letter-spacing:.08em; margin-bottom:8px; }
+    .bento { display:grid; grid-template-columns:repeat(6,1fr); gap:16px; margin-bottom:72px; }
+    .card { background:var(--card); border:1px solid var(--line2); border-radius:16px; padding:24px; transition:.2s; box-shadow:0 1px 2px rgba(15,23,42,.03); grid-column:span 2; }
+    .card:hover { box-shadow:var(--shadow); border-color:#cbd5e1; transform:translateY(-2px); }
+    .card.wide { grid-column:span 3; }
+    .card h3 { margin:12px 0 8px; font-size:17px; letter-spacing:-.01em; }
+    .card p { margin:0; color:var(--muted); font-size:14.5px; }
+    .ico { width:36px; height:36px; border-radius:10px; background:var(--blue-bg); color:var(--blue); display:grid; place-items:center; font-weight:700; font-size:13px; font-family:ui-monospace,monospace; border:1px solid #dbeafe; }
+    .ico.g { background:var(--green-bg); color:var(--green); border-color:var(--green-line); }
+    .chips { display:flex; flex-wrap:wrap; gap:6px; margin-top:14px; }
+    .chip { font-family:ui-monospace,monospace; font-size:11.5px; padding:3px 8px; border-radius:6px; background:#f1f5f9; color:#334155; border:1px solid var(--line2); }
+    .calc-box { background:#fff; border:1px solid var(--line2); border-radius:20px; padding:32px; margin:0 0 72px; box-shadow:var(--shadow); }
+    .calc-grid { display:grid; grid-template-columns:1fr 1fr; gap:28px; margin-top:24px; }
+    .field { margin-bottom:14px; }
+    .field label { display:block; font-size:12.5px; color:var(--ink); font-weight:600; margin-bottom:6px; }
+    .field input, .field select { width:100%; padding:10px 12px; border-radius:10px; border:1px solid #cbd5e1; background:#fff; color:var(--ink); font-size:15px; font-family:inherit; transition:.15s; }
+    .field input:focus, .field select:focus { outline:none; border-color:var(--blue); box-shadow:0 0 0 3px rgba(29,78,216,.15); }
+    .chk { display:flex; align-items:center; gap:8px; font-size:14px; color:var(--muted); cursor:pointer; }
+    .chk input { width:16px; height:16px; accent-color:var(--blue); }
+    .res-wrap { background:#0f172a; border-radius:14px; overflow:hidden; border:1px solid #1e293b; }
+    .res-head { display:flex; justify-content:space-between; align-items:center; padding:10px 16px; border-bottom:1px solid #1e293b; color:#94a3b8; font-size:12px; font-weight:600; }
+    .res-head .tag { background:rgba(5,150,105,.15); border-color:rgba(52,211,153,.4); color:#6ee7b7; }
+    .res-box { padding:18px 16px; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:13px; line-height:1.8; white-space:pre-wrap; color:#e2e8f0; overflow-x:auto; min-height:190px; }
+    .pricing { display:grid; grid-template-columns:repeat(auto-fit,minmax(290px,1fr)); gap:20px; max-width:860px; margin:0 auto 72px; }
+    .price-card { background:#fff; border:1px solid var(--line2); border-radius:18px; padding:30px; display:flex; flex-direction:column; gap:16px; }
+    .price-card.featured { border-color:var(--blue); box-shadow:0 0 0 1px var(--blue),0 20px 50px -20px rgba(29,78,216,.35); position:relative; }
+    .plan { font-weight:700; font-size:12.5px; letter-spacing:.08em; color:var(--soft); display:flex; justify-content:space-between; align-items:center; }
+    .price-card.featured .plan { color:var(--blue); }
+    .price { font-size:44px; font-weight:700; letter-spacing:-.03em; line-height:1; }
+    .price span { font-size:14px; font-weight:500; color:var(--soft); letter-spacing:0; }
+    ul.feats { list-style:none; padding:0; margin:0; display:grid; gap:10px; font-size:14.5px; color:var(--muted); }
+    ul.feats li { padding-left:24px; position:relative; }
+    ul.feats li::before { content:"✓"; position:absolute; left:0; color:var(--green); font-weight:700; }
+    .fine { font-size:12.5px; color:var(--soft); margin:0; }
+    .faq { max-width:760px; margin:0 auto 72px; }
+    details { background:#fff; border:1px solid var(--line2); border-radius:12px; margin-bottom:10px; padding:0 18px; transition:.15s; }
+    details[open] { box-shadow:var(--shadow); }
+    summary { cursor:pointer; padding:16px 0; font-weight:600; list-style:none; display:flex; justify-content:space-between; gap:12px; }
+    summary::-webkit-details-marker { display:none; }
+    summary::after { content:"+"; color:var(--soft); font-weight:400; font-size:20px; line-height:1; }
+    details[open] summary::after { content:"–"; }
+    details p { margin:0 0 16px; color:var(--muted); font-size:14.5px; }
+    footer { border-top:1px solid var(--line); padding:28px 0 40px; color:var(--soft); font-size:13.5px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; }
+    footer a { color:var(--muted); text-decoration:none; } footer a:hover { color:var(--blue); }
+    @media (max-width:900px) { .hero { grid-template-columns:1fr; gap:36px; padding-top:28px; } .inv { transform:none; } .bento { grid-template-columns:repeat(2,1fr); } .card, .card.wide { grid-column:span 1; } .calc-grid { grid-template-columns:1fr; } }
+    @media (max-width:560px) { .bento { grid-template-columns:1fr; } .calc-box { padding:20px; } .inv-body { padding:14px; } .inv-tot { width:100%; } .btn { width:100%; } nav .nav-links a { padding:6px 8px; } }
+    @media (prefers-reduced-motion:reduce) { * { transition:none !important; scroll-behavior:auto !important; } }
   </style>
 </head>
 <body>
   <div class="container">
     <nav>
       <a class="logo" href="index.html"><span class="logo-mark">GST</span>GSTSnap</a>
-      <div>
+      <div class="nav-links">
         <a href="#calculator">Free GST Split Tool</a>
         <a href="#features">Features</a>
         <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
         <a href="https://github.com/swarajt2/gstsnap">GitHub</a>
       </div>
     </nav>
 
     <section class="hero">
-      <div class="pill">WooCommerce 7–9 · HPOS Compatible · Zero Bloat · Built for Indian Stores</div>
-      <h1>India GST Invoices &amp; Monthly GSTR-1 CSVs for WooCommerce — Done Right</h1>
-      <p class="sub">Automatically split intra-state <strong>CGST + SGST</strong> vs inter-state <strong>IGST</strong>, validate buyer GSTINs at checkout with official Mod-36 checksums, print clean HSN-ready Tax Invoices, and export CA-ready GSTR-1 CSVs in one click.</p>
-      <div class="cta-row">
-        <a class="btn primary" href="https://github.com/swarajt2/gstsnap/releases/latest">Download Free Plugin (.zip)</a>
-        <a class="btn" href="#pricing">GSTSnap Pro — $39 One-Time</a>
+      <div>
+        <div class="pill">WooCommerce 7–9 · HPOS Compatible · Zero Bloat · Built for Indian Stores</div>
+        <h1>India GST Invoices &amp; Monthly GSTR-1 CSVs for WooCommerce — <em>Done Right</em></h1>
+        <p class="sub">Automatically split intra-state <strong>CGST + SGST</strong> vs inter-state <strong>IGST</strong>, validate buyer GSTINs at checkout with official Mod-36 checksums, print clean HSN-ready Tax Invoices, and export CA-ready GSTR-1 CSVs in one click.</p>
+        <div class="cta-row">
+          <a class="btn primary" href="https://github.com/swarajt2/gstsnap/releases/latest">Download Free Plugin (.zip)</a>
+          <a class="btn" href="#pricing">GSTSnap Pro — $39 One-Time</a>
+        </div>
+        <div class="trust"><span>GPLv2 free plugin</span><span>Runs in your own database</span><span>Built for CAs &amp; D2C brands</span></div>
+      </div>
+
+      <div class="inv" role="img" aria-label="Sample GSTSnap India GST Tax Invoice preview">
+        <div class="inv-bar"><i></i><i></i><i></i><b>Tax-Invoice-INV-2627-0042.pdf</b></div>
+        <div class="inv-body">
+          <div class="inv-top">
+            <div><h4>Tax Invoice</h4><small>Original for Recipient</small></div>
+            <span class="tag">GSTIN verified ✓</span>
+          </div>
+          <div class="inv-meta">
+            <div><span>Sold by</span>Bloom Naturals Pvt Ltd<br><span class="mono">GSTIN 27AABCU9603R1ZM</span></div>
+            <div><span>Billed to</span>Aarav Traders, Bengaluru<br><span class="mono">GSTIN 29AAACB2894G1ZP</span></div>
+            <div><span>Invoice no.</span><span class="mono" style="text-transform:none;letter-spacing:0;color:var(--ink);font-size:12px">FY26-27/0042</span></div>
+            <div><span>Place of supply</span>Karnataka (29) · <b>IGST</b></div>
+          </div>
+          <table>
+            <thead><tr><th>Item</th><th>HSN</th><th class="r">Qty</th><th class="r">Taxable</th></tr></thead>
+            <tbody>
+              <tr><td>Cold-pressed Face Oil 30ml</td><td class="mono">33049990</td><td class="r">10</td><td class="r">₹5,000.00</td></tr>
+              <tr><td>Herbal Soap Combo</td><td class="mono">34011190</td><td class="r">5</td><td class="r">₹1,000.00</td></tr>
+            </tbody>
+          </table>
+          <div class="inv-tot">
+            <div><span>Taxable value</span><span>₹6,000.00</span></div>
+            <div><span>IGST @ 18%</span><span>₹1,080.00</span></div>
+            <div class="grand"><span>Invoice total</span><span>₹7,080.00</span></div>
+          </div>
+          <div class="words"><b>Amount in words:</b> Indian Rupees Seven Thousand Eighty Only</div>
+          <div class="inv-note">Intra-state orders show <b>CGST 9% + SGST 9%</b> instead of IGST. Sample data for illustration.</div>
+        </div>
       </div>
     </section>
 
-    <section id="features" class="grid">
-      <div class="card">
-        <h3>Auto CGST+SGST vs IGST Split</h3>
-        <p>Compares your store's registered state against the buyer's Place of Supply across all 38 Indian States &amp; UTs automatically.</p>
-      </div>
-      <div class="card">
-        <h3>Mod-36 Checkout GSTIN Validation</h3>
-        <p>Optional B2B Buyer GSTIN field on WooCommerce checkout rejects mistyped GSTINs instantly using official checksum math.</p>
-      </div>
-      <div class="card">
-        <h3>Printable Indian GST Tax Invoice</h3>
-        <p>Original-for-Recipient layout with Store &amp; Buyer GSTIN, HSN/SAC column, tax split, and Indian Rupees in words (Crore / Lakh / Thousand).</p>
-      </div>
-      <div class="card">
-        <h3>1-Click GSTR-1 CSVs (Pro)</h3>
-        <p>Export monthly <strong>B2B</strong>, <strong>B2CS State-Wise</strong>, and <strong>HSN Summary</strong> UTF-8 Excel CSVs ready for your CA or GST portal.</p>
+    <section id="features">
+      <div class="sec-head"><div class="eyebrow">Features</div><h2>Everything an Indian WooCommerce store needs for GST</h2><p>Lightweight, accurate, and built around how Indian stores and their Chartered Accountants actually work.</p></div>
+      <div class="bento">
+        <div class="card wide">
+          <div class="ico">⇄</div>
+          <h3>Auto CGST+SGST vs IGST Split</h3>
+          <p>Compares your store's registered state against the buyer's Place of Supply across all 38 Indian States &amp; UTs automatically.</p>
+          <div class="chips"><span class="chip">CGST 9%</span><span class="chip">SGST 9%</span><span class="chip">IGST 18%</span></div>
+        </div>
+        <div class="card wide">
+          <div class="ico g">✓</div>
+          <h3>Mod-36 Checkout GSTIN Validation</h3>
+          <p>Optional B2B Buyer GSTIN field on WooCommerce checkout rejects mistyped GSTINs instantly using official checksum math.</p>
+          <div class="chips"><span class="chip">27AABCU9603R1ZM</span></div>
+        </div>
+        <div class="card">
+          <div class="ico">HPOS</div>
+          <h3>HPOS Compatible</h3>
+          <p>Works with WooCommerce High-Performance Order Storage (WooCommerce 7–9), with zero bloat.</p>
+        </div>
+        <div class="card">
+          <div class="ico g">HSN</div>
+          <h3>HSN/SAC Tax Rules</h3>
+          <p>Per-product HSN / SAC codes flow into invoices, orders, and emails, with Original-for-Recipient layout and Indian Rupees in words (Crore / Lakh / Thousand).</p>
+        </div>
+        <div class="card">
+          <div class="ico">CSV</div>
+          <h3>1-Click GSTR-1 CSVs (Pro)</h3>
+          <p>Export monthly <strong>B2B</strong>, <strong>B2CS State-Wise</strong>, and <strong>HSN Summary</strong> UTF-8 Excel CSVs ready for your CA or GST portal.</p>
+        </div>
       </div>
     </section>
 
     <section id="calculator" class="calc-box">
-      <h2 style="margin:0 0 6px;">Free Instant India CGST / SGST / IGST Calculator</h2>
-      <p style="margin:0;color:var(--muted);font-size:14px;">Test the exact intra-state vs inter-state GST logic built into GSTSnap (100% browser-side).</p>
+      <div class="eyebrow">Free tool</div>
+      <h2>Free Instant India CGST / SGST / IGST Calculator</h2>
+      <p style="margin:0;color:var(--muted);">Test the exact intra-state vs inter-state GST logic built into GSTSnap (100% browser-side).</p>
       <div class="calc-grid">
         <div>
-          <div class="field"><label>Amount (INR)</label><input id="amt" type="number" value="1000" min="0" /></div>
-          <div class="field"><label>GST Slab (%)</label><select id="rate"><option value="5">5%</option><option value="12">12%</option><option value="18" selected>18%</option><option value="28">28%</option></select></div>
-          <div class="field"><label>Supply Type</label><select id="stype"><option value="intra">Intra-State (Same State -> CGST + SGST)</option><option value="inter">Inter-State (Different State -> IGST)</option></select></div>
-          <label style="font-size:13px;"><input id="incl" type="checkbox" /> Amount already includes GST (reverse calc)</label>
+          <div class="field"><label for="amt">Amount (INR)</label><input id="amt" type="number" value="1000" min="0" /></div>
+          <div class="field"><label for="rate">GST Slab (%)</label><select id="rate"><option value="5">5%</option><option value="12">12%</option><option value="18" selected>18%</option><option value="28">28%</option></select></div>
+          <div class="field"><label for="stype">Supply Type</label><select id="stype"><option value="intra">Intra-State (Same State -&gt; CGST + SGST)</option><option value="inter">Inter-State (Different State -&gt; IGST)</option></select></div>
+          <label class="chk"><input id="incl" type="checkbox" /> Amount already includes GST (reverse calc)</label>
         </div>
-        <div class="res-box" id="calc-out"></div>
+        <div class="res-wrap">
+          <div class="res-head"><span>GST breakdown</span><span class="tag">Live</span></div>
+          <div class="res-box" id="calc-out" aria-live="polite"></div>
+        </div>
       </div>
     </section>
 
     <section id="pricing">
-      <h2 style="text-align:center;margin-bottom:8px;">Pay Once — No $99/Year Plugin Subscriptions</h2>
-      <p style="text-align:center;color:var(--muted);margin-top:0;">Start free forever. Upgrade once for monthly GSTR-1 exports &amp; custom FY invoice prefixes. Purchasing Power Parity enabled for India (cards &amp; UPI accepted).</p>
+      <div class="sec-head" style="text-align:center;margin-left:auto;margin-right:auto;"><div class="eyebrow">Pricing</div><h2>Pay Once — No $99/Year Plugin Subscriptions</h2><p>Start free forever. Upgrade once for monthly GSTR-1 exports &amp; custom FY invoice prefixes. Purchasing Power Parity enabled for India (cards &amp; UPI accepted).</p></div>
       <div class="pricing">
         <div class="price-card">
-          <div style="font-weight:700;color:var(--muted);">FREE PLUGIN</div>
+          <div class="plan">FREE PLUGIN</div>
           <div class="price">$0 <span>forever</span></div>
           <ul class="feats">
             <li>Store GST Profile &amp; all 38 Indian States/UTs</li>
@@ -117,7 +238,7 @@
         </div>
 
         <div class="price-card featured">
-          <div style="font-weight:700;color:#34d399;">GSTSNAP PRO (ONE-TIME)</div>
+          <div class="plan"><span>GSTSNAP PRO (ONE-TIME)</span><span class="tag">PPP India</span></div>
           <div class="price">$39 <span>one-time (PPP local pricing)</span></div>
           <ul class="feats">
             <li>Everything in Free</li>
@@ -128,8 +249,19 @@
             <li>Up to 3 WooCommerce stores · All v1.x updates</li>
           </ul>
           <a class="btn primary" href="https://checkout.dodopayments.com/buy/pdt_0NuBFQHFARZp54r8sbsge?quantity=1" style="margin-top:auto;">Buy GSTSnap Pro — $39</a>
+          <p class="fine">Pro license keys are delivered digitally. See our <a href="terms.html">Terms &amp; Refund Policy</a>.</p>
         </div>
       </div>
+    </section>
+
+    <section id="faq" class="faq">
+      <div class="sec-head"><div class="eyebrow">FAQ</div><h2>Frequently asked questions</h2></div>
+      <details><summary>Is GSTSnap compatible with WooCommerce HPOS?</summary><p>Yes. GSTSnap is WooCommerce HPOS compatible and supports WooCommerce 7–9.</p></details>
+      <details><summary>Does my order or customer data leave my store?</summary><p>No. GSTSnap runs inside your own WordPress/WooCommerce database. The only optional external request is when you enter a Pro license key and click Activate. See the <a href="privacy.html">Privacy Policy</a>.</p></details>
+      <details><summary>What is included in the free plugin?</summary><p>Store GST profile, all 38 States/UTs, Mod-36 GSTIN validation at checkout, per-product HSN/SAC codes, automatic CGST+SGST vs IGST, and printable GST Tax Invoices.</p></details>
+      <details><summary>What does Pro add?</summary><p>Monthly GSTR-1 B2B, B2CS State-Wise, and HSN/SAC Summary CSV exports, plus custom Financial Year invoice prefixes, on up to 3 WooCommerce stores with all v1.x updates.</p></details>
+      <details><summary>What is your refund policy?</summary><p>Because Pro license keys are delivered digitally, all sales are final except for duplicate charges, billing errors, or verified technical defects we cannot resolve within 7 days (or as required by applicable law via our Merchant of Record, Dodo Payments). Full details are in the <a href="terms.html">Terms</a>.</p></details>
+      <details><summary>Can I rely on GSTSnap for filing my returns?</summary><p>GSTSnap is a billing convenience utility; merchants remain responsible for verifying tax filings with their Chartered Accountant.</p></details>
     </section>
 
     <footer>
