@@ -1,9 +1,9 @@
 <?php
 /**
- * Plugin Name: GSTSnap — India GST Invoice & GSTR-1 Exporter for WooCommerce
+ * Plugin Name: GSTSnap India GST
  * Plugin URI:  https://swarajt2.github.io/gstsnap/
  * Description: Automatic CGST/SGST vs IGST tax splits, checkout GSTIN Mod-36 validation, product HSN/SAC codes, printable Indian GST Tax Invoices, and 1-click GSTR-1 CSV exports for WooCommerce.
- * Version:     1.0.0
+ * Version:     1.0.1
  * Author:      SwarajT2 Labs
  * Author URI:  https://swarajt2.github.io/
  * License:     GPLv2 or later
@@ -20,7 +20,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'GSTSNAP_VERSION', '1.0.0' );
+define( 'GSTSNAP_VERSION', '1.0.1' );
 define( 'GSTSNAP_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'GSTSNAP_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 define( 'GSTSNAP_DODO_PRODUCT_ID', 'pdt_0NuBFQHFARZp54r8sbsge' );
