@@ -88,6 +88,16 @@
     .res-head { display:flex; justify-content:space-between; align-items:center; padding:10px 16px; border-bottom:1px solid #1e293b; color:#94a3b8; font-size:12px; font-weight:600; }
     .res-head .tag { background:rgba(5,150,105,.15); border-color:rgba(52,211,153,.4); color:#6ee7b7; }
     .res-box { padding:18px 16px; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:13px; line-height:1.8; white-space:pre-wrap; color:#e2e8f0; overflow-x:auto; min-height:190px; }
+    .csv-box { background:#fff; border:1px solid var(--line2); border-radius:20px; padding:28px; margin:0 0 72px; box-shadow:var(--shadow); }
+    .csv-tabs { display:flex; gap:8px; flex-wrap:wrap; margin:18px 0 14px; }
+    .csv-tab { padding:8px 14px; border-radius:8px; border:1px solid var(--line2); background:#f8fafc; color:var(--muted); font-size:13.5px; font-weight:600; cursor:pointer; }
+    .csv-tab.active { background:var(--blue); border-color:var(--blue-d); color:#fff; }
+    .csv-wrap { overflow-x:auto; border:1px solid var(--line2); border-radius:12px; }
+    .csv-tbl { width:100%; border-collapse:collapse; font-size:12.5px; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .csv-tbl th { background:#f8fafc; color:var(--ink); text-align:left; padding:9px 10px; border-bottom:1px solid var(--line2); white-space:nowrap; }
+    .csv-tbl td { padding:8px 10px; border-bottom:1px solid #f1f5f9; color:var(--muted); white-space:nowrap; }
+    .csv-tbl tr:last-child td { border-bottom:0; }
+    .csv-note { font-size:13px; color:var(--soft); margin:12px 0 0; }
     .pricing { display:grid; grid-template-columns:repeat(auto-fit,minmax(290px,1fr)); gap:20px; max-width:860px; margin:0 auto 72px; }
     .price-card { background:#fff; border:1px solid var(--line2); border-radius:18px; padding:30px; display:flex; flex-direction:column; gap:16px; }
     .price-card.featured { border-color:var(--blue); box-shadow:0 0 0 1px var(--blue),0 20px 50px -20px rgba(29,78,216,.35); position:relative; }
@@ -221,8 +231,21 @@
       </div>
     </section>
 
+    <section id="csv-preview" class="csv-box">
+      <div class="eyebrow">GSTSnap Pro Output · Ready for 11th GSTR-1 Filing</div>
+      <h2>Exact Monthly GSTR-1 CSV Tables Exported in 1 Click</h2>
+      <p style="margin:0;color:var(--muted);">No manual Excel formulas. GSTSnap Pro streams UTF-8 Excel-ready CSVs directly from your WooCommerce HPOS database so you can hand them straight to your CA.</p>
+      <div class="csv-tabs" role="tablist">
+        <button type="button" class="csv-tab active" data-csv="b2b">1. B2B Invoices CSV</button>
+        <button type="button" class="csv-tab" data-csv="b2cs">2. B2CS State-Wise CSV</button>
+        <button type="button" class="csv-tab" data-csv="hsn">3. HSN/SAC Summary CSV</button>
+      </div>
+      <div class="csv-wrap" id="csv-table-host"></div>
+      <p class="csv-note">Sample data matching the exact column headers exported by GSTSnap Pro v1.1.0. Pay once — UPI, GPay, PhonePe &amp; Indian cards accepted at India PPP pricing.</p>
+    </section>
+
     <section id="pricing">
-      <div class="sec-head" style="text-align:center;margin-left:auto;margin-right:auto;"><div class="eyebrow">Pricing</div><h2>Pay Once — No $99/Year Plugin Subscriptions</h2><p>Start free forever from WordPress.org. Upgrade once for 1-click monthly GSTR-1 CSV exports. Purchasing Power Parity enabled for India (cards &amp; UPI accepted).</p></div>
+      <div class="sec-head" style="text-align:center;margin-left:auto;margin-right:auto;"><div class="eyebrow">Pricing</div><h2>Pay Once — No $99/Year Plugin Subscriptions</h2><p>Start free forever from WordPress.org. Upgrade once for 1-click monthly GSTR-1 CSV exports. <strong>India local PPP pricing</strong> automatically applied at checkout — pay with <strong>UPI, GPay, PhonePe, or Card</strong>.</p></div>
       <div class="pricing">
         <div class="price-card">
           <div class="plan">FREE PLUGIN (WORDPRESS.ORG)</div>
@@ -238,8 +261,8 @@
         </div>
 
         <div class="price-card featured">
-          <div class="plan"><span>GSTSNAP PRO (ONE-TIME)</span><span class="tag">PPP India</span></div>
-          <div class="price">$39 <span>one-time (PPP local pricing)</span></div>
+          <div class="plan"><span>GSTSNAP PRO (ONE-TIME)</span><span class="tag">India UPI + PPP</span></div>
+          <div class="price">$39 <span>one-time (auto INR PPP discount in India)</span></div>
           <ul class="feats">
             <li>Everything in Free</li>
             <li>Monthly GSTR-1 B2B Invoices CSV export</li>
@@ -248,7 +271,7 @@
             <li>CA-ready UTF-8 Excel CSVs directly from WooCommerce</li>
             <li>Up to 3 WooCommerce stores · All v1.x updates</li>
           </ul>
-          <a class="btn primary" href="https://checkout.dodopayments.com/buy/pdt_0NuBFQHFARZp54r8sbsge?quantity=1" style="margin-top:auto;">Buy GSTSnap Pro — $39</a>
+          <a class="btn primary" href="https://checkout.dodopayments.com/buy/pdt_0NuBFQHFARZp54r8sbsge?quantity=1" style="margin-top:auto;">Buy GSTSnap Pro — Pay via UPI / Card</a>
           <p class="fine">Pro license keys are delivered digitally. After purchase, <a href="https://github.com/swarajt2/gstsnap/releases/latest/download/gstsnap-pro-v1.1.0.zip">download the GSTSnap Pro add-on</a>, install it next to the free plugin and enter your key. See our <a href="terms.html">Terms &amp; Refund Policy</a>.</p>
         </div>
       </div>
@@ -296,6 +319,43 @@
     }
     ['amt','rate','stype','incl'].forEach(id => document.getElementById(id).addEventListener('input', calc));
     calc();
+
+    const CSV_SAMPLES = {
+      b2b: {
+        cols: ['GSTIN/UIN of Recipient','Receiver Name','Invoice Number','Invoice Date','Invoice Value','Place Of Supply','Supply Type','Taxable Value','CGST','SGST','IGST'],
+        rows: [
+          ['29AAACB2894G1ZP','Aarav Traders','FY26-27/0042','02-01-2027','7080.00','29-Karnataka','inter_state','6000.00','0.00','0.00','1080.00'],
+          ['27AADCM5120K1Z4','Mehta Retail LLP','FY26-27/0043','03-01-2027','4720.00','27-Maharashtra','intra_state','4000.00','360.00','360.00','0.00'],
+        ],
+      },
+      b2cs: {
+        cols: ['Place Of Supply','Supply Type','Taxable Value','CGST','SGST','IGST'],
+        rows: [
+          ['27-Maharashtra','intra_state','48500.00','4365.00','4365.00','0.00'],
+          ['29-Karnataka','inter_state','31200.00','0.00','0.00','5616.00'],
+          ['07-Delhi','inter_state','19800.00','0.00','0.00','3564.00'],
+        ],
+      },
+      hsn: {
+        cols: ['HSN/SAC','GST Rate %','Total Quantity','Taxable Value','CGST','SGST','IGST','Total Value'],
+        rows: [
+          ['33049990','18','42','68000.00','3240.00','3240.00','5760.00','80240.00'],
+          ['34011190','18','85','31500.00','1125.00','1125.00','3420.00','37170.00'],
+        ],
+      },
+    };
+    function renderCsvTab(key) {
+      const s = CSV_SAMPLES[key];
+      const host = document.getElementById('csv-table-host');
+      if (!s || !host) return;
+      host.innerHTML = '<table class="csv-tbl"><thead><tr>' +
+        s.cols.map(c => '<th>' + c + '</th>').join('') + '</tr></thead><tbody>' +
+        s.rows.map(r => '<tr>' + r.map(v => '<td>' + v + '</td>').join('') + '</tr>').join('') +
+        '</tbody></table>';
+      document.querySelectorAll('.csv-tab').forEach(b => b.classList.toggle('active', b.dataset.csv === key));
+    }
+    document.querySelectorAll('.csv-tab').forEach(b => b.addEventListener('click', () => renderCsvTab(b.dataset.csv)));
+    renderCsvTab('b2b');
   </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "dbde1347e7f34525b1faff6d1cda7ac2"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
